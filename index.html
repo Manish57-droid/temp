@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditional Statements in C Programming — Visual & Interactive Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#0a0f1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling and custom scrollbar */
+        html {
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.6);
+        }
+
+        /* SVG Flowchart transitions */
+        .flow-node, .flow-edge, .flow-label {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .code-line {
+            transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+        }
+
+        /* Pulse animation for active execution dot */
+        @keyframes flowPulse {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.6)); }
+            50% { filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.95)); }
+        }
+        .active-glow {
+            animation: flowPulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-200">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Open Navigation">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <a href="#overview" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-mono font-bold text-lg shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                        C
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg tracking-tight block leading-none">C Control Flow</span>
+                        <span class="text-[11px] font-medium text-indigo-600 dark:text-emerald-400 tracking-wider uppercase">Visual Mastery</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Quick Jump Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+                <a href="#simulator" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Live Simulator
+                </a>
+                <a href="#comparison" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Comparison</a>
+                <a href="#pitfalls" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Pitfalls</a>
+                <a href="#quiz" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Quiz</a>
+            </nav>
+
+            <!-- Theme Toggle -->
+            <div class="flex items-center gap-2">
+                <button id="themeToggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors" title="Toggle Light/Dark Theme">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+        <div id="mobileBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+        <aside class="relative w-72 max-w-[85vw] h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-5 overflow-y-auto flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-lg text-slate-900 dark:text-white">Navigation</span>
+                    <button id="closeMobileBtn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div id="mobileNavLinks" class="space-y-1"></div>
+            </div>
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+                ISO C99 / C11 / C17 Standard Reference
+            </div>
+        </aside>
+    </div>
+
+    <!-- Main Layout Grid -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+
+            <!-- Left Sticky Sidebar (Desktop) -->
+            <aside class="hidden lg:block w-64 shrink-0">
+                <div class="sticky top-24 space-y-6">
+                    <div>
+                        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Constructs & Topics</p>
+                        <nav id="desktopNavLinks" class="space-y-1"></nav>
+                    </div>
+
+                    <!-- C Boolean Truth Card -->
+                    <div class="p-4 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-500/20">
+                        <div class="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-semibold text-xs uppercase tracking-wider mb-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            C Truthiness Rule
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            In C, there is no native boolean hardware type at the expression level:
+                        </p>
+                        <div class="mt-2.5 space-y-1.5 font-mono text-xs">
+                            <div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-700 dark:text-rose-300">
+                                <span>0 (Zero)</span>
+                                <span class="font-bold">FALSE</span>
+                            </div>
+                            <div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                                <span>Non-zero (1, -5, 'A')</span>
+                                <span class="font-bold">TRUE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="flex-1 min-w-0 space-y-16">
+
+                <!-- 1. OVERVIEW SECTION -->
+                <section id="overview" class="scroll-mt-24">
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-10 border border-indigo-500/20 shadow-xl">
+                        <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="relative z-10 max-w-3xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-medium mb-4">
+                                <span>C Programming Fundamentals</span>
+                                <span>•</span>
+                                <span>Decision Making & Branching</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                                Conditional Statements in <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-300">C Programming</span>
+                            </h1>
+                            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+                                By default, C programs execute instructions sequentially from top to bottom. Conditional statements allow your program to evaluate expressions at runtime and dynamically alter its execution path based on whether a condition evaluates to <code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono text-sm">non-zero (True)</code> or <code class="px-1.5 py-0.5 rounded bg-slate-800 text-rose-300 font-mono text-sm">0 (False)</code>.
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="#if-stmt" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-emerald-500/20">
+                                    Explore Flowcharts
+                                </a>
+                                <a href="#simulator" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-all">
+                                    Open Interactive Simulator
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Key Concepts Strip -->
+                        <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-8 border-t border-white/10">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="text-emerald-400 font-mono font-bold text-sm mb-1">01. Relational Operators</div>
+                                <p class="text-xs text-slate-300">Compare values using <code class="text-indigo-300">==</code>, <code class="text-indigo-300">!=</code>, <code class="text-indigo-300">&lt;</code>, <code class="text-indigo-300">&gt;</code>, <code class="text-indigo-300">&lt;=</code>, <code class="text-indigo-300">&gt;=</code>. Always yield <code class="text-emerald-300">1</code> or <code class="text-rose-300">0</code>.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="text-cyan-400 font-mono font-bold text-sm mb-1">02. Logical & Short-Circuit</div>
+                                <p class="text-xs text-slate-300">Combine conditions with <code class="text-indigo-300">&amp;&amp;</code> (AND), <code class="text-indigo-300">||</code> (OR), and <code class="text-indigo-300">!</code> (NOT). C stops evaluating as soon as the outcome is certain.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="text-indigo-300 font-mono font-bold text-sm mb-1">03. 6 Core Constructs</div>
+                                <p class="text-xs text-slate-300">Master <code class="text-emerald-300">if</code>, <code class="text-emerald-300">if-else</code>, <code class="text-emerald-300">else-if</code> ladder, nested <code class="text-emerald-300">if</code>, <code class="text-emerald-300">switch</code>, and <code class="text-emerald-300">? :</code> ternary expressions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. DYNAMIC CONSTRUCT CARDS CONTAINER (Populated via JS for rich interactive flowcharts + code sync) -->
+                <div id="constructsContainer" class="space-y-16"></div>
+
+                <!-- 3. INTERACTIVE C CONDITIONAL PLAYGROUND / SIMULATOR -->
+                <section id="simulator" class="scroll-mt-24">
+                    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+                        <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-indigo-500/5 via-emerald-500/5 to-transparent">
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+                                <div>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold mb-2">
+                                        INTERACTIVE TRACE ENGINE
+                                    </span>
+                                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Live C Conditional Simulator</h2>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Modify variable inputs in real time to trace condition evaluations (<code class="font-mono text-xs">1</code> or <code class="font-mono text-xs">0</code>), active flowchart paths, and console output.</p>
+                                </div>
+                                <!-- Scenario Selector -->
+                                <div class="flex flex-wrap gap-2" id="simScenarioTabs"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- Left Column: Controls, Code & Console (7 cols) -->
+                            <div class="lg:col-span-7 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 space-y-6">
+                                <!-- Input Controls -->
+                                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800" id="simControls"></div>
+
+                                <!-- Live Highlighted C Code -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Live Execution Trace (C99)</span>
+                                        <span id="simEvalBadge" class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold"></span>
+                                    </div>
+                                    <div class="rounded-2xl bg-slate-950 text-slate-200 p-4 font-mono text-xs sm:text-sm overflow-x-auto border border-slate-800 shadow-inner" id="simCodeBox"></div>
+                                </div>
+
+                                <!-- Condition Evaluation Breakdown -->
+                                <div class="p-4 rounded-2xl bg-indigo-500/5 border border-indigo-500/20">
+                                    <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Step-by-Step Condition Evaluation</div>
+                                    <div id="simStepsList" class="space-y-1.5 text-xs sm:text-sm font-mono"></div>
+                                </div>
+
+                                <!-- Terminal Output -->
+                                <div>
+                                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">stdout (Terminal Output)</div>
+                                    <div class="rounded-xl bg-black text-emerald-400 font-mono text-xs sm:text-sm p-4 border border-slate-800 flex items-center gap-3">
+                                        <span class="text-slate-500 select-none">$ ./program</span>
+                                        <span id="simConsoleOutput" class="font-semibold"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Live SVG Flowchart (5 cols) -->
+                            <div class="lg:col-span-5 p-6 sm:p-8 bg-slate-50/60 dark:bg-slate-950/60 flex flex-col justify-between">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Dynamic Control Flow Graph</span>
+                                    <div class="flex items-center gap-3 text-[11px] font-medium">
+                                        <span class="flex items-center gap-1 text-emerald-600 dark:text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Active Path</span>
+                                        <span class="flex items-center gap-1 text-slate-400"><span class="w-2.5 h-2.5 rounded-full bg-slate-400/40"></span> Skipped</span>
+                                    </div>
+                                </div>
+                                <div id="simFlowchartContainer" class="flex-1 flex items-center justify-center min-h-[360px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. COMPARISON TABLE -->
+                <section id="comparison" class="scroll-mt-24">
+                    <div class="mb-6">
+                        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Architecture & Selection</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Comparison: <code class="font-mono text-indigo-500">if-else if</code> vs <code class="font-mono text-emerald-500">switch</code> vs <code class="font-mono text-cyan-500">? :</code></h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Choosing the right branching construct improves code clarity, compiler optimization (such as jump tables), and maintainability.</p>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70">
+                                    <th class="p-4 font-semibold text-slate-700 dark:text-slate-200">Feature</th>
+                                    <th class="p-4 font-semibold text-indigo-600 dark:text-indigo-400 font-mono">if-else if Ladder</th>
+                                    <th class="p-4 font-semibold text-emerald-600 dark:text-emerald-400 font-mono">switch-case</th>
+                                    <th class="p-4 font-semibold text-cyan-600 dark:text-cyan-400 font-mono">Ternary (? :)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                                    <td class="p-4 font-medium">Allowed Condition Types</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Any scalar expression (<code class="font-mono text-xs">int</code>, <code class="font-mono text-xs">float</code>, pointers, relational & logical ops)</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Integral constant expressions only (<code class="font-mono text-xs">int</code>, <code class="font-mono text-xs">char</code>, <code class="font-mono text-xs">enum</code>)</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Any scalar condition returning two compatible value expressions</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                                    <td class="p-4 font-medium">Range & Complex Checks</td>
+                                    <td class="p-4 text-emerald-600 dark:text-emerald-400 font-medium">Yes (e.g., <code class="font-mono text-xs">x &gt;= 10 &amp;&amp; x &lt;= 20</code>)</td>
+                                    <td class="p-4 text-rose-600 dark:text-rose-400">No standard range syntax (exact constant matches only)</td>
+                                    <td class="p-4 text-emerald-600 dark:text-emerald-400 font-medium">Yes (best kept simple for readability)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                                    <td class="p-4 font-medium">Execution & Performance</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Sequential top-to-bottom evaluation (<code class="font-mono text-xs">O(n)</code> branches)</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Often compiled into an <code class="font-mono text-xs">O(1)</code> jump table for dense cases</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Single expression; often compiled to conditional move (<code class="font-mono text-xs">cmov</code>)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                                    <td class="p-4 font-medium">Fall-Through Behavior</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Never falls through; exits ladder after first true block</td>
+                                    <td class="p-4 text-amber-600 dark:text-amber-400 font-medium">Falls through to subsequent cases unless <code class="font-mono text-xs">break;</code> is used</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Evaluates strictly one of the two result operands</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                                    <td class="p-4 font-medium">Nature in C Grammar</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Selection Statement (executes blocks)</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Selection Statement (jumps to labels)</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-300">Expression (produces a return value; can be assigned)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. COMMON PITFALLS & BEST PRACTICES -->
+                <section id="pitfalls" class="scroll-mt-24">
+                    <div class="mb-6">
+                        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-rose-500">Debugging & Defensive C</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Common Pitfalls in C Conditionals</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">C gives programmers tremendous freedom, which makes subtle syntax bugs compile without errors.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Pitfall 1 -->
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono text-xs font-bold">PITFALL #1</span>
+                                <span class="text-xs text-slate-400 font-mono">= vs ==</span>
+                            </div>
+                            <h3 class="font-bold text-lg">Assignment Instead of Comparison</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Writing <code class="font-mono text-rose-500">if (x = 5)</code> assigns <code class="font-mono">5</code> to <code class="font-mono">x</code> and evaluates to <code class="font-mono">5</code> (always True!). Use <code class="font-mono text-emerald-500">==</code> for equality.</p>
+                            <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+                                <div class="p-3 rounded-xl bg-rose-950/30 border border-rose-500/30 text-rose-300">
+                                    <div class="text-[10px] uppercase text-rose-400 mb-1">Buggy</div>
+                                    if (status = 1) { ... }
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-emerald-300">
+                                    <div class="text-[10px] uppercase text-emerald-400 mb-1">Safe (Yoda style)</div>
+                                    if (1 == status) { ... }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pitfall 2 -->
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono text-xs font-bold">PITFALL #2</span>
+                                <span class="text-xs text-slate-400 font-mono">if (cond);</span>
+                            </div>
+                            <h3 class="font-bold text-lg">Accidental Semicolon After <code class="font-mono">if</code></h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">A trailing semicolon creates an empty null statement as the <code class="font-mono">if</code> body, causing the following block to execute unconditionally.</p>
+                            <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+                                <div class="p-3 rounded-xl bg-rose-950/30 border border-rose-500/30 text-rose-300">
+                                    <div class="text-[10px] uppercase text-rose-400 mb-1">Always Runs</div>
+                                    if (x &gt; 10);<br>{ launch(); }
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-emerald-300">
+                                    <div class="text-[10px] uppercase text-emerald-400 mb-1">Correct</div>
+                                    if (x &gt; 10) {<br>&nbsp;&nbsp;launch();<br>}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pitfall 3 -->
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold">PITFALL #3</span>
+                                <span class="text-xs text-slate-400 font-mono">Dangling else</span>
+                            </div>
+                            <h3 class="font-bold text-lg">Dangling <code class="font-mono">else</code> Ambiguity</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">C ignores indentation! An <code class="font-mono">else</code> always binds to the nearest unmatched <code class="font-mono">if</code>. Always use curly braces <code class="font-mono">{ }</code>.</p>
+                            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">
+                                if (a)<br>
+                                &nbsp;&nbsp;if (b) doX();<br>
+                                else <span class="text-amber-400">// Binds to if(b), NOT if(a)!</span><br>
+                                &nbsp;&nbsp;doY();
+                            </div>
+                        </div>
+
+                        <!-- Pitfall 4 -->
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold">PITFALL #4</span>
+                                <span class="text-xs text-slate-400 font-mono">0.1 + 0.2 == 0.3</span>
+                            </div>
+                            <h3 class="font-bold text-lg">Floating-Point Exact Equality</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">IEEE 754 binary floats cannot represent <code class="font-mono">0.1</code> exactly. Compare using an epsilon tolerance instead of <code class="font-mono">==</code>.</p>
+                            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-emerald-300">
+                                #include &lt;math.h&gt;<br>
+                                if (fabs(a - b) &lt; 1e-6) { /* Equal */ }
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. INTERACTIVE 5-QUESTION QUIZ -->
+                <section id="quiz" class="scroll-mt-24 pb-12">
+                    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                        <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Knowledge Check</span>
+                                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">C Conditionals Mastery Quiz</h2>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Test your understanding of C truth values, switch fall-through, and operator precedence.</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div id="quizScoreBadge" class="px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-300 font-mono text-sm font-bold">
+                                    Score: 0 / 5
+                                </div>
+                                <button id="resetQuizBtn" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition-colors">
+                                    Reset Quiz
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="quizContainer" class="p-6 sm:p-8 space-y-8"></div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded bg-indigo-600 text-white font-mono font-bold flex items-center justify-center text-[11px]">C</span>
+                <span>Interactive C Control Flow & Conditional Statements Reference</span>
+            </div>
+            <div>Built with precision SVG flowcharts & live trace execution</div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for Clipboard Copy -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 font-medium text-xs shadow-xl flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span id="toastMsg">Code copied to clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. DATA & DEFINITIONS FOR ALL 6 C CONDITIONAL CONSTRUCTS
+        // =========================================================================
+        const constructsData = [
+            {
+                id: 'if-stmt',
+                navLabel: '1. if Statement',
+                badge: 'SINGLE-WAY SELECTION',
+                title: 'The if Statement',
+                description: 'The simplest decision-making statement in C. It evaluates a test expression inside parentheses. If the expression evaluates to any non-zero value (True), the statements inside the if-block are executed; if it evaluates to 0 (False), the block is skipped entirely.',
+                syntax: `if (condition) {\n    // Executes only if condition is non-zero (True)\n}`,
+                rules: [
+                    'Parentheses around the condition are mandatory in C.',
+                    'Curly braces { } are optional for a single statement, but strongly recommended to avoid bugs.',
+                    'Any non-zero integer, float, or non-NULL pointer evaluates as True.'
+                ],
+                branches: [
+                    { id: 'true', label: 'Condition = True (1)', activeLines: [3, 4, 5, 7], output: 'Battery low: 15%. Please connect charger.\nSystem status check complete.' },
+                    { id: 'false', label: 'Condition = False (0)', activeLines: [3, 7], output: 'System status check complete.' }
+                ],
+                codeLines: [
+                    '#include <stdio.h>',
+                    'int main() {',
+                    '    int battery = 15; // Toggle branch to test',
+                    '    if (battery < 20) {',
+                    '        printf("Battery low: %d%%. Connect charger.\\n", battery);',
+                    '    }',
+                    '    printf("System status check complete.\\n");',
+                    '    return 0;',
+                    '}'
+                ],
+                renderSVG: (branch) => {
+                    const isTrue = branch === 'true';
+                    return `
+                    <svg viewBox="0 0 360 330" class="w-full max-w-[360px] h-auto select-none">
+                        <defs>
+                            <marker id="arrow-if-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                            </marker>
+                            <marker id="arrow-if-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Entry Node -->
+                        <rect x="120" y="12" width="120" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+                        <text x="180" y="34" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="12" font-weight="700">ENTRY</text>
+
+                        <!-- Line Entry -> Diamond -->
+                        <line x1="180" y1="46" x2="180" y2="76" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-if-active)"/>
+
+                        <!-- Condition Diamond -->
+                        <polygon points="180,80 255,125 180,170 105,125" fill="#6366f1" fill-opacity="0.18" stroke="#6366f1" stroke-width="2.5"/>
+                        <text x="180" y="122" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="11" font-weight="600">battery &lt; 20</text>
+                        <text x="180" y="137" text-anchor="middle" fill="#818cf8" font-family="Inter" font-size="10">(Condition)</text>
+
+                        <!-- TRUE Path (Down) -->
+                        <line x1="180" y1="170" x2="180" y2="204" stroke="${isTrue ? '#10b981' : '#64748b'}" stroke-width="${isTrue ? '3' : '1.5'}" stroke-opacity="${isTrue ? '1' : '0.4'}" marker-end="url(#${isTrue ? 'arrow-if-active' : 'arrow-if-gray'})"/>
+                        <rect x="132" y="175" width="40" height="16" rx="4" fill="${isTrue ? '#10b981' : '#334155'}"/>
+                        <text x="152" y="186" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="9" font-weight="700">TRUE</text>
+
+                        <!-- TRUE Process Block -->
+                        <rect x="95" y="208" width="170" height="44" rx="10"
+                              fill="${isTrue ? '#10b981' : '#64748b'}" fill-opacity="${isTrue ? '0.2' : '0.08'}"
+                              stroke="${isTrue ? '#10b981' : '#64748b'}" stroke-width="${isTrue ? '2.5' : '1.5'}" stroke-opacity="${isTrue ? '1' : '0.4'}"
+                              class="${isTrue ? 'active-glow' : ''}"/>
+                        <text x="180" y="228" text-anchor="middle" fill="${isTrue ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="11" font-weight="600">if-body Statements</text>
+                        <text x="180" y="243" text-anchor="middle" fill="${isTrue ? '#34d399' : '#64748b'}" font-family="JetBrains Mono" font-size="9.5">printf("Battery low...")</text>
+
+                        <!-- Line True Block -> Exit -->
+                        <line x1="180" y1="252" x2="180" y2="282" stroke="${isTrue ? '#10b981' : '#64748b'}" stroke-width="${isTrue ? '2.5' : '1.5'}" stroke-opacity="${isTrue ? '1' : '0.4'}" marker-end="url(#${isTrue ? 'arrow-if-active' : 'arrow-if-gray'})"/>
+
+                        <!-- FALSE Path (Right Bypass) -->
+                        <path d="M 255 125 L 322 125 L 322 302 L 246 302" fill="none"
+                              stroke="${!isTrue ? '#10b981' : '#64748b'}" stroke-width="${!isTrue ? '3' : '1.5'}" stroke-opacity="${!isTrue ? '1' : '0.4'}"
+                              marker-end="url(#${!isTrue ? 'arrow-if-active' : 'arrow-if-gray'})"/>
+                        <rect x="266" y="106" width="46" height="16" rx="4" fill="${!isTrue ? '#10b981' : '#334155'}"/>
+                        <text x="289" y="117" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="9" font-weight="700">FALSE</text>
+
+                        <!-- Next Statement / Merge Node -->
+                        <rect x="115" y="286" width="130" height="34" rx="17" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+                        <text x="180" y="307" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="11" font-weight="700">NEXT STATEMENT</text>
+                    </svg>`;
+                }
+            },
+            {
+                id: 'if-else-stmt',
+                navLabel: '2. if-else Statement',
+                badge: 'TWO-WAY SELECTION',
+                title: 'The if-else Statement',
+                description: 'Provides an explicit alternative execution path. Exactly one of the two blocks is guaranteed to execute: the if-block runs when the condition is True (non-zero), and the else-block runs when the condition is False (0). Both paths then converge at the statement following the construct.',
+                syntax: `if (condition) {\n    // Executes when condition is True\n} else {\n    // Executes when condition is False\n}`,
+                rules: [
+                    'An else clause cannot exist without a preceding if statement.',
+                    'The else keyword never takes a condition expression.',
+                    'Mutually exclusive: both blocks can never execute in the same pass.'
+                ],
+                branches: [
+                    { id: 'true', label: 'Condition = True (Even)', activeLines: [3, 4, 5, 9], output: '42 is an EVEN number.\nDone.' },
+                    { id: 'false', label: 'Condition = False (Odd)', activeLines: [3, 6, 7, 9], output: '43 is an ODD number.\nDone.' }
+                ],
+                codeLines: [
+                    '#include <stdio.h>',
+                    'int main() {',
+                    '    int num = 42; // Toggle True/False path',
+                    '    if (num % 2 == 0) {',
+                    '        printf("%d is an EVEN number.\\n", num);',
+                    '    } else {',
+                    '        printf("%d is an ODD number.\\n", num);',
+                    '    }',
+                    '    printf("Done.\\n");',
+                    '    return 0;',
+                    '}'
+                ],
+                renderSVG: (branch) => {
+                    const isTrue = branch === 'true';
+                    return `
+                    <svg viewBox="0 0 380 340" class="w-full max-w-[380px] h-auto select-none">
+                        <defs>
+                            <marker id="arrow-ie-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                            </marker>
+                            <marker id="arrow-ie-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Entry -->
+                        <rect x="130" y="10" width="120" height="32" rx="16" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+                        <text x="190" y="30" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="11" font-weight="700">ENTRY</text>
+                        <line x1="190" y1="42" x2="190" y2="70" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-ie-active)"/>
+
+                        <!-- Diamond -->
+                        <polygon points="190,74 265,118 190,162 115,118" fill="#6366f1" fill-opacity="0.18" stroke="#6366f1" stroke-width="2.5"/>
+                        <text x="190" y="115" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="11" font-weight="600">num % 2 == 0</text>
+                        <text x="190" y="130" text-anchor="middle" fill="#818cf8" font-family="Inter" font-size="10">(Condition)</text>
+
+                        <!-- Left Branch (TRUE) -->
+                        <path d="M 115 118 L 85 118 L 85 186" fill="none" stroke="${isTrue ? '#10b981' : '#64748b'}" stroke-width="${isTrue ? '3' : '1.5'}" stroke-opacity="${isTrue ? '1' : '0.4'}" marker-end="url(#${isTrue ? 'arrow-ie-active' : 'arrow-ie-gray'})"/>
+                        <rect x="64" y="96" width="40" height="16" rx="4" fill="${isTrue ? '#10b981' : '#334155'}"/>
+                        <text x="84" y="107" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9" font-weight="700">TRUE</text>
+
+                        <rect x="15" y="190" width="140" height="46" rx="10"
+                              fill="${isTrue ? '#10b981' : '#64748b'}" fill-opacity="${isTrue ? '0.2' : '0.08'}"
+                              stroke="${isTrue ? '#10b981' : '#64748b'}" stroke-width="${isTrue ? '2.5' : '1.5'}" stroke-opacity="${isTrue ? '1' : '0.4'}"
+                              class="${isTrue ? 'active-glow' : ''}"/>
+                        <text x="85" y="210" text-anchor="middle" fill="${isTrue ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="11" font-weight="600">if-block</text>
+                        <text x="85" y="225" text-anchor="middle" fill="${isTrue ? '#34d399' : '#64748b'}" font-family="JetBrains Mono" font-size="9.5">printf("EVEN")</text>
+
+                        <!-- Right Branch (FALSE) -->
+                        <path d="M 265 118 L 295 118 L 295 186" fill="none" stroke="${!isTrue ? '#10b981' : '#64748b'}" stroke-width="${!isTrue ? '3' : '1.5'}" stroke-opacity="${!isTrue ? '1' : '0.4'}" marker-end="url(#${!isTrue ? 'arrow-ie-active' : 'arrow-ie-gray'})"/>
+                        <rect x="272" y="96" width="46" height="16" rx="4" fill="${!isTrue ? '#10b981' : '#334155'}"/>
+                        <text x="295" y="107" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9" font-weight="700">FALSE</text>
+
+                        <rect x="225" y="190" width="140" height="46" rx="10"
+                              fill="${!isTrue ? '#10b981' : '#64748b'}" fill-opacity="${!isTrue ? '0.2' : '0.08'}"
+                              stroke="${!isTrue ? '#10b981' : '#64748b'}" stroke-width="${!isTrue ? '2.5' : '1.5'}" stroke-opacity="${!isTrue ? '1' : '0.4'}"
+                              class="${!isTrue ? 'active-glow' : ''}"/>
+                        <text x="295" y="210" text-anchor="middle" fill="${!isTrue ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="11" font-weight="600">else-block</text>
+                        <text x="295" y="225" text-anchor="middle" fill="${!isTrue ? '#34d399' : '#64748b'}" font-family="JetBrains Mono" font-size="9.5">printf("ODD")</text>
+
+                        <!-- Converge Lines -->
+                        <path d="M 85 236 L 85 268 L 190 268 L 190 290" fill="none" stroke="${isTrue ? '#10b981' : '#64748b'}" stroke-width="${isTrue ? '2.5' : '1.5'}" stroke-opacity="${isTrue ? '1' : '0.4'}" marker-end="url(#${isTrue ? 'arrow-ie-active' : 'arrow-ie-gray'})"/>
+                        <path d="M 295 236 L 295 268 L 190 268 L 190 290" fill="none" stroke="${!isTrue ? '#10b981' : '#64748b'}" stroke-width="${!isTrue ? '2.5' : '1.5'}" stroke-opacity="${!isTrue ? '1' : '0.4'}" marker-end="url(#${!isTrue ? 'arrow-ie-active' : 'arrow-ie-gray'})"/>
+
+                        <!-- Merge Exit -->
+                        <rect x="125" y="294" width="130" height="32" rx="16" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+                        <text x="190" y="314" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="11" font-weight="700">NEXT STATEMENT</text>
+                    </svg>`;
+                }
+            },
+            {
+                id: 'else-if-ladder',
+                navLabel: '3. if-else if-else Ladder',
+                badge: 'MULTI-WAY CHAIN',
+                title: 'The if-else if-else Ladder',
+                description: 'Used when a decision depends on multiple mutually exclusive conditions tested sequentially from top to bottom. As soon as one condition evaluates to True, its associated block executes and the remaining ladder conditions are completely skipped.',
+                syntax: `if (cond1) {\n    // Block 1\n} else if (cond2) {\n    // Block 2\n} else {\n    // Default fallback block\n}`,
+                rules: [
+                    'Order matters! Place more specific or higher-threshold conditions first.',
+                    'Only the FIRST matching condition executes, even if subsequent conditions would also be true.',
+                    'The final else acts as a catch-all default when all prior conditions are False.'
+                ],
+                branches: [
+                    { id: 'c1', label: 'Cond 1 True (temp > 30)', activeLines: [3, 4], output: 'Weather: Hot' },
+                    { id: 'c2', label: 'Cond 2 True (temp >= 15)', activeLines: [3, 5, 6], output: 'Weather: Pleasant' },
+                    { id: 'else', label: 'All False (else)', activeLines: [3, 5, 7, 8], output: 'Weather: Cold' }
+                ],
+                codeLines: [
+                    '#include <stdio.h>',
+                    'int main() {',
+                    '    int temp = 22;',
+                    '    if (temp > 30) {',
+                    '        printf("Weather: Hot\\n");',
+                    '    } else if (temp >= 15) {',
+                    '        printf("Weather: Pleasant\\n");',
+                    '    } else {',
+                    '        printf("Weather: Cold\\n");',
+                    '    }',
+                    '    return 0;',
+                    '}'
+                ],
+                renderSVG: (branch) => {
+                    const c1 = branch === 'c1';
+                    const c2 = branch === 'c2';
+                    const el = branch === 'else';
+                    return `
+                    <svg viewBox="0 0 390 365" class="w-full max-w-[390px] h-auto select-none">
+                        <defs>
+                            <marker id="arrow-lad-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                            </marker>
+                            <marker id="arrow-lad-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Entry -->
+                        <rect x="45" y="8" width="90" height="28" rx="14" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+                        <text x="90" y="26" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="10" font-weight="700">ENTRY</text>
+                        <line x1="90" y1="36" x2="90" y2="56" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-lad-active)"/>
+
+                        <!-- Diamond 1 -->
+                        <polygon points="90,60 155,95 90,130 25,95" fill="#6366f1" fill-opacity="0.18" stroke="#6366f1" stroke-width="2"/>
+                        <text x="90" y="98" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="10" font-weight="600">temp &gt; 30</text>
+
+                        <!-- Cond 1 True -> Block 1 -->
+                        <line x1="155" y1="95" x2="215" y2="95" stroke="${c1 ? '#10b981' : '#64748b'}" stroke-width="${c1 ? '2.5' : '1.5'}" stroke-opacity="${c1 ? '1' : '0.4'}" marker-end="url(#${c1 ? 'arrow-lad-active' : 'arrow-lad-gray'})"/>
+                        <text x="182" y="88" text-anchor="middle" fill="${c1 ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-size="9" font-weight="700">TRUE</text>
+                        <rect x="220" y="75" width="120" height="40" rx="8" fill="${c1 ? '#10b981' : '#64748b'}" fill-opacity="${c1 ? '0.2' : '0.08'}" stroke="${c1 ? '#10b981' : '#64748b'}" stroke-width="${c1 ? '2.5' : '1.5'}" class="${c1 ? 'active-glow' : ''}"/>
+                        <text x="280" y="99" text-anchor="middle" fill="${c1 ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10" font-weight="600">Print "Hot"</text>
+
+                        <!-- Cond 1 False -> Diamond 2 -->
+                        <line x1="90" y1="130" x2="90" y2="162" stroke="${!c1 ? '#10b981' : '#64748b'}" stroke-width="${!c1 ? '2.5' : '1.5'}" stroke-opacity="${!c1 ? '1' : '0.4'}" marker-end="url(#${!c1 ? 'arrow-lad-active' : 'arrow-lad-gray'})"/>
+                        <text x="68" y="149" text-anchor="middle" fill="${!c1 ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-size="9" font-weight="700">FALSE</text>
+
+                        <!-- Diamond 2 -->
+                        <polygon points="90,166 155,201 90,236 25,201" fill="#6366f1" fill-opacity="${!c1 ? '0.18' : '0.06'}" stroke="#6366f1" stroke-width="2" stroke-opacity="${!c1 ? '1' : '0.4'}"/>
+                        <text x="90" y="204" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="10" font-weight="600">temp &gt;= 15</text>
+
+                        <!-- Cond 2 True -> Block 2 -->
+                        <line x1="155" y1="201" x2="215" y2="201" stroke="${c2 ? '#10b981' : '#64748b'}" stroke-width="${c2 ? '2.5' : '1.5'}" stroke-opacity="${c2 ? '1' : '0.4'}" marker-end="url(#${c2 ? 'arrow-lad-active' : 'arrow-lad-gray'})"/>
+                        <text x="182" y="194" text-anchor="middle" fill="${c2 ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-size="9" font-weight="700">TRUE</text>
+                        <rect x="220" y="181" width="120" height="40" rx="8" fill="${c2 ? '#10b981' : '#64748b'}" fill-opacity="${c2 ? '0.2' : '0.08'}" stroke="${c2 ? '#10b981' : '#64748b'}" stroke-width="${c2 ? '2.5' : '1.5'}" class="${c2 ? 'active-glow' : ''}"/>
+                        <text x="280" y="205" text-anchor="middle" fill="${c2 ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10" font-weight="600">Print "Pleasant"</text>
+
+                        <!-- Cond 2 False -> Default Else Block -->
+                        <line x1="90" y1="236" x2="90" y2="268" stroke="${el ? '#10b981' : '#64748b'}" stroke-width="${el ? '2.5' : '1.5'}" stroke-opacity="${el ? '1' : '0.4'}" marker-end="url(#${el ? 'arrow-lad-active' : 'arrow-lad-gray'})"/>
+                        <text x="68" y="255" text-anchor="middle" fill="${el ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-size="9" font-weight="700">FALSE</text>
+
+                        <rect x="30" y="272" width="120" height="40" rx="8" fill="${el ? '#10b981' : '#64748b'}" fill-opacity="${el ? '0.2' : '0.08'}" stroke="${el ? '#10b981' : '#64748b'}" stroke-width="${el ? '2.5' : '1.5'}" class="${el ? 'active-glow' : ''}"/>
+                        <text x="90" y="296" text-anchor="middle" fill="${el ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10" font-weight="600">else: "Cold"</text>
+
+                        <!-- Right Collector Bus to Exit -->
+                        <path d="M 340 95 L 368 95 L 368 342 L 265 342" fill="none" stroke="${c1 ? '#10b981' : '#64748b'}" stroke-width="${c1 ? '2.5' : '1.2'}" stroke-opacity="${c1 ? '1' : '0.35'}" marker-end="url(#${c1 ? 'arrow-lad-active' : 'arrow-lad-gray'})"/>
+                        <path d="M 340 201 L 368 201 L 368 342 L 265 342" fill="none" stroke="${c2 ? '#10b981' : '#64748b'}" stroke-width="${c2 ? '2.5' : '1.2'}" stroke-opacity="${c2 ? '1' : '0.35'}" marker-end="url(#${c2 ? 'arrow-lad-active' : 'arrow-lad-gray'})"/>
+                        <path d="M 90 312 L 90 342 L 135 342" fill="none" stroke="${el ? '#10b981' : '#64748b'}" stroke-width="${el ? '2.5' : '1.2'}" stroke-opacity="${el ? '1' : '0.35'}" marker-end="url(#${el ? 'arrow-lad-active' : 'arrow-lad-gray'})"/>
+
+                        <!-- Exit -->
+                        <rect x="140" y="328" width="120" height="28" rx="14" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+                        <text x="200" y="346" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="10" font-weight="700">EXIT LADDER</text>
+                    </svg>`;
+                }
+            },
+            {
+                id: 'nested-if',
+                navLabel: '4. Nested if-else',
+                badge: 'HIERARCHICAL LOGIC',
+                title: 'Nested if-else Statements',
+                description: 'Placing an if or if-else statement inside the body of another if or else block. This models multi-stage prerequisite checks—where the inner condition is only evaluated if the outer condition succeeds.',
+                syntax: `if (outerCondition) {\n    if (innerCondition) {\n        // Both outer and inner are True\n    } else {\n        // Outer is True, inner is False\n    }\n}`,
+                rules: [
+                    'Inner conditions are completely unreachable when the outer condition is False.',
+                    'Always wrap outer blocks in { } to prevent the dangling else problem.',
+                    'Avoid nesting deeper than 3 levels; consider combining with && or early returns.'
+                ],
+                branches: [
+                    { id: 'both', label: 'Outer True + Inner True', activeLines: [3, 4, 5, 6], output: 'Access Granted: Admin Dashboard' },
+                    { id: 'outerOnly', label: 'Outer True + Inner False', activeLines: [3, 4, 7, 8], output: 'Access Denied: 2FA Verification Failed' },
+                    { id: 'outerFalse', label: 'Outer False', activeLines: [3, 10, 11], output: 'Access Denied: Invalid Password' }
+                ],
+                codeLines: [
+                    '#include <stdio.h>',
+                    'int main() {',
+                    '    int passOK = 1, otpOK = 1;',
+                    '    if (passOK) {',
+                    '        if (otpOK) {',
+                    '            printf("Access Granted: Admin Dashboard\\n");',
+                    '        } else {',
+                    '            printf("Access Denied: 2FA Failed\\n");',
+                    '        }',
+                    '    } else {',
+                    '        printf("Access Denied: Invalid Password\\n");',
+                    '    }',
+                    '    return 0;',
+                    '}'
+                ],
+                renderSVG: (branch) => {
+                    const both = branch === 'both';
+                    const outerOnly = branch === 'outerOnly';
+                    const outerFalse = branch === 'outerFalse';
+                    const outerTrue = both || outerOnly;
+                    return `
+                    <svg viewBox="0 0 390 360" class="w-full max-w-[390px] h-auto select-none">
+                        <defs>
+                            <marker id="arrow-nst-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                            </marker>
+                            <marker id="arrow-nst-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Entry -->
+                        <rect x="145" y="8" width="100" height="28" rx="14" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+                        <text x="195" y="26" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="10" font-weight="700">ENTRY</text>
+                        <line x1="195" y1="36" x2="195" y2="56" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-nst-active)"/>
+
+                        <!-- Outer Diamond -->
+                        <polygon points="195,60 265,95 195,130 125,95" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-width="2.5"/>
+                        <text x="195" y="93" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="10" font-weight="700">passOK?</text>
+                        <text x="195" y="106" text-anchor="middle" fill="#818cf8" font-family="Inter" font-size="9">Outer If</text>
+
+                        <!-- Outer FALSE (Right) -->
+                        <path d="M 265 95 L 325 95 L 325 185" fill="none" stroke="${outerFalse ? '#10b981' : '#64748b'}" stroke-width="${outerFalse ? '2.5' : '1.5'}" stroke-opacity="${outerFalse ? '1' : '0.4'}" marker-end="url(#${outerFalse ? 'arrow-nst-active' : 'arrow-nst-gray'})"/>
+                        <text x="296" y="88" text-anchor="middle" fill="${outerFalse ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-size="9" font-weight="700">FALSE</text>
+
+                        <rect x="275" y="190" width="102" height="44" rx="8" fill="${outerFalse ? '#10b981' : '#64748b'}" fill-opacity="${outerFalse ? '0.2' : '0.08'}" stroke="${outerFalse ? '#10b981' : '#64748b'}" stroke-width="${outerFalse ? '2.5' : '1.5'}" class="${outerFalse ? 'active-glow' : ''}"/>
+                        <text x="326" y="210" text-anchor="middle" fill="${outerFalse ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="9.5" font-weight="600">Outer Else</text>
+                        <text x="326" y="223" text-anchor="middle" fill="${outerFalse ? '#34d399' : '#64748b'}" font-family="JetBrains Mono" font-size="8.5">"Bad Pass"</text>
+
+                        <!-- Outer TRUE (Left to Inner Diamond) -->
+                        <path d="M 125 95 L 115 95 L 115 142" fill="none" stroke="${outerTrue ? '#10b981' : '#64748b'}" stroke-width="${outerTrue ? '2.5' : '1.5'}" stroke-opacity="${outerTrue ? '1' : '0.4'}" marker-end="url(#${outerTrue ? 'arrow-nst-active' : 'arrow-nst-gray'})"/>
+                        <text x="95" y="88" text-anchor="middle" fill="${outerTrue ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-size="9" font-weight="700">TRUE</text>
+
+                        <!-- Inner Diamond -->
+                        <polygon points="115,146 180,180 115,214 50,180" fill="#06b6d4" fill-opacity="${outerTrue ? '0.2' : '0.06'}" stroke="#06b6d4" stroke-width="2" stroke-opacity="${outerTrue ? '1' : '0.4'}"/>
+                        <text x="115" y="178" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="10" font-weight="700">otpOK?</text>
+                        <text x="115" y="191" text-anchor="middle" fill="#22d3ee" font-family="Inter" font-size="9">Inner If</text>
+
+                        <!-- Inner TRUE -->
+                        <path d="M 50 180 L 48 242" fill="none" stroke="${both ? '#10b981' : '#64748b'}" stroke-width="${both ? '2.5' : '1.5'}" stroke-opacity="${both ? '1' : '0.4'}" marker-end="url(#${both ? 'arrow-nst-active' : 'arrow-nst-gray'})"/>
+                        <text x="30" y="212" text-anchor="middle" fill="${both ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-size="8.5" font-weight="700">TRUE</text>
+                        <rect x="8" y="246" width="96" height="42" rx="8" fill="${both ? '#10b981' : '#64748b'}" fill-opacity="${both ? '0.2' : '0.08'}" stroke="${both ? '#10b981' : '#64748b'}" stroke-width="${both ? '2.5' : '1.5'}" class="${both ? 'active-glow' : ''}"/>
+                        <text x="56" y="265" text-anchor="middle" fill="${both ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="9.5" font-weight="600">Granted</text>
+                        <text x="56" y="278" text-anchor="middle" fill="${both ? '#34d399' : '#64748b'}" font-family="JetBrains Mono" font-size="8.5">Dashboard</text>
+
+                        <!-- Inner FALSE -->
+                        <path d="M 180 180 L 182 242" fill="none" stroke="${outerOnly ? '#10b981' : '#64748b'}" stroke-width="${outerOnly ? '2.5' : '1.5'}" stroke-opacity="${outerOnly ? '1' : '0.4'}" marker-end="url(#${outerOnly ? 'arrow-nst-active' : 'arrow-nst-gray'})"/>
+                        <text x="202" y="212" text-anchor="middle" fill="${outerOnly ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-size="8.5" font-weight="700">FALSE</text>
+                        <rect x="132" y="246" width="102" height="42" rx="8" fill="${outerOnly ? '#10b981' : '#64748b'}" fill-opacity="${outerOnly ? '0.2' : '0.08'}" stroke="${outerOnly ? '#10b981' : '#64748b'}" stroke-width="${outerOnly ? '2.5' : '1.5'}" class="${outerOnly ? 'active-glow' : ''}"/>
+                        <text x="183" y="265" text-anchor="middle" fill="${outerOnly ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="9.5" font-weight="600">Inner Else</text>
+                        <text x="183" y="278" text-anchor="middle" fill="${outerOnly ? '#34d399' : '#64748b'}" font-family="JetBrains Mono" font-size="8.5">"2FA Failed"</text>
+
+                        <!-- Merge Lines to Exit -->
+                        <path d="M 56 288 L 56 334 L 135 334" fill="none" stroke="${both ? '#10b981' : '#64748b'}" stroke-width="${both ? '2.5' : '1.2'}" stroke-opacity="${both ? '1' : '0.35'}" marker-end="url(#${both ? 'arrow-nst-active' : 'arrow-nst-gray'})"/>
+                        <path d="M 183 288 L 183 316" fill="none" stroke="${outerOnly ? '#10b981' : '#64748b'}" stroke-width="${outerOnly ? '2.5' : '1.2'}" stroke-opacity="${outerOnly ? '1' : '0.35'}" marker-end="url(#${outerOnly ? 'arrow-nst-active' : 'arrow-nst-gray'})"/>
+                        <path d="M 326 234 L 326 334 L 255 334" fill="none" stroke="${outerFalse ? '#10b981' : '#64748b'}" stroke-width="${outerFalse ? '2.5' : '1.2'}" stroke-opacity="${outerFalse ? '1' : '0.35'}" marker-end="url(#${outerFalse ? 'arrow-nst-active' : 'arrow-nst-gray'})"/>
+
+                        <!-- Exit -->
+                        <rect x="140" y="320" width="110" height="28" rx="14" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+                        <text x="195" y="338" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="10" font-weight="700">EXIT</text>
+                    </svg>`;
+                }
+            },
+            {
+                id: 'switch-stmt',
+                navLabel: '5. switch-case Statement',
+                badge: 'DISPATCH & JUMP TABLE',
+                title: 'The switch-case Statement',
+                description: 'Evaluates an integral expression once and jumps directly to the matching constant case label. Unlike if-else, switch exhibits "fall-through" behavior: execution continues downward through subsequent cases until a break statement or the end of the switch block is reached.',
+                syntax: `switch (integral_expr) {\n    case CONST_1:\n        // Statements\n        break;\n    default:\n        // Fallback statements\n}`,
+                rules: [
+                    'Switch expression and case labels MUST be integral types (int, char, enum) — never float or strings.',
+                    'Case labels must be compile-time constants and cannot contain duplicates.',
+                    'Omitting break causes intentional or accidental fall-through to the next case.'
+                ],
+                branches: [
+                    { id: 'c1', label: "case 'A' (with break)", activeLines: [3, 4, 5, 6], output: 'Excellent! (90-100)' },
+                    { id: 'c2', label: "case 'B' (with break)", activeLines: [3, 7, 8, 9], output: 'Good Job! (80-89)' },
+                    { id: 'def', label: 'default (No match)', activeLines: [3, 10, 11], output: 'Needs Review.' }
+                ],
+                codeLines: [
+                    '#include <stdio.h>',
+                    'int main() {',
+                    "    char grade = 'B';",
+                    '    switch (grade) {',
+                    "        case 'A':",
+                    '            printf("Excellent! (90-100)\\n"); break;',
+                    "        case 'B':",
+                    '            printf("Good Job! (80-89)\\n"); break;',
+                    '        default:',
+                    '            printf("Needs Review.\\n");',
+                    '    }',
+                    '    return 0;',
+                    '}'
+                ],
+                renderSVG: (branch) => {
+                    const c1 = branch === 'c1';
+                    const c2 = branch === 'c2';
+                    const def = branch === 'def';
+                    return `
+                    <svg viewBox="0 0 390 350" class="w-full max-w-[390px] h-auto select-none">
+                        <defs>
+                            <marker id="arrow-sw-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                            </marker>
+                            <marker id="arrow-sw-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Switch Expression Header -->
+                        <rect x="115" y="10" width="160" height="36" rx="10" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-width="2.5"/>
+                        <text x="195" y="32" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="11" font-weight="700">switch (grade)</text>
+
+                        <!-- Dispatcher Bus -->
+                        <line x1="195" y1="46" x2="195" y2="66" stroke="#10b981" stroke-width="2.5"/>
+                        <line x1="65" y1="66" x2="325" y2="66" stroke="#6366f1" stroke-width="2"/>
+
+                        <!-- Branch 1: case 'A' -->
+                        <line x1="65" y1="66" x2="65" y2="96" stroke="${c1 ? '#10b981' : '#64748b'}" stroke-width="${c1 ? '2.5' : '1.5'}" stroke-opacity="${c1 ? '1' : '0.4'}" marker-end="url(#${c1 ? 'arrow-sw-active' : 'arrow-sw-gray'})"/>
+                        <rect x="15" y="100" width="100" height="72" rx="10" fill="${c1 ? '#10b981' : '#64748b'}" fill-opacity="${c1 ? '0.2' : '0.08'}" stroke="${c1 ? '#10b981' : '#64748b'}" stroke-width="${c1 ? '2.5' : '1.5'}" class="${c1 ? 'active-glow' : ''}"/>
+                        <text x="65" y="122" text-anchor="middle" fill="${c1 ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10.5" font-weight="700">case 'A':</text>
+                        <text x="65" y="140" text-anchor="middle" fill="${c1 ? '#34d399' : '#64748b'}" font-family="JetBrains Mono" font-size="9">"Excellent"</text>
+                        <rect x="35" y="150" width="60" height="16" rx="4" fill="${c1 ? '#059669' : '#334155'}"/>
+                        <text x="65" y="161" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="8.5" font-weight="700">break;</text>
+
+                        <!-- Branch 2: case 'B' -->
+                        <line x1="195" y1="66" x2="195" y2="96" stroke="${c2 ? '#10b981' : '#64748b'}" stroke-width="${c2 ? '2.5' : '1.5'}" stroke-opacity="${c2 ? '1' : '0.4'}" marker-end="url(#${c2 ? 'arrow-sw-active' : 'arrow-sw-gray'})"/>
+                        <rect x="145" y="100" width="100" height="72" rx="10" fill="${c2 ? '#10b981' : '#64748b'}" fill-opacity="${c2 ? '0.2' : '0.08'}" stroke="${c2 ? '#10b981' : '#64748b'}" stroke-width="${c2 ? '2.5' : '1.5'}" class="${c2 ? 'active-glow' : ''}"/>
+                        <text x="195" y="122" text-anchor="middle" fill="${c2 ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10.5" font-weight="700">case 'B':</text>
+                        <text x="195" y="140" text-anchor="middle" fill="${c2 ? '#34d399' : '#64748b'}" font-family="JetBrains Mono" font-size="9">"Good Job"</text>
+                        <rect x="165" y="150" width="60" height="16" rx="4" fill="${c2 ? '#059669' : '#334155'}"/>
+                        <text x="195" y="161" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="8.5" font-weight="700">break;</text>
+
+                        <!-- Branch 3: default -->
+                        <line x1="325" y1="66" x2="325" y2="96" stroke="${def ? '#10b981' : '#64748b'}" stroke-width="${def ? '2.5' : '1.5'}" stroke-opacity="${def ? '1' : '0.4'}" marker-end="url(#${def ? 'arrow-sw-active' : 'arrow-sw-gray'})"/>
+                        <rect x="275" y="100" width="100" height="72" rx="10" fill="${def ? '#10b981' : '#64748b'}" fill-opacity="${def ? '0.2' : '0.08'}" stroke="${def ? '#10b981' : '#64748b'}" stroke-width="${def ? '2.5' : '1.5'}" class="${def ? 'active-glow' : ''}"/>
+                        <text x="325" y="122" text-anchor="middle" fill="${def ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10.5" font-weight="700">default:</text>
+                        <text x="325" y="140" text-anchor="middle" fill="${def ? '#34d399' : '#64748b'}" font-family="JetBrains Mono" font-size="9">"Review"</text>
+                        <text x="325" y="159" text-anchor="middle" fill="#64748b" font-family="Inter" font-size="8.5">(End of block)</text>
+
+                        <!-- Fall-through dashed indicator -->
+                        <line x1="115" y1="136" x2="143" y2="136" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>
+                        <text x="195" y="210" text-anchor="middle" fill="#f59e0b" font-family="Inter" font-size="9.5">Note: Without break;, execution falls through horizontally to the next case</text>
+
+                        <!-- Exit paths -->
+                        <path d="M 65 172 L 65 265 L 195 265 L 195 292" fill="none" stroke="${c1 ? '#10b981' : '#64748b'}" stroke-width="${c1 ? '2.5' : '1.5'}" stroke-opacity="${c1 ? '1' : '0.35'}" marker-end="url(#${c1 ? 'arrow-sw-active' : 'arrow-sw-gray'})"/>
+                        <path d="M 195 172 L 195 292" fill="none" stroke="${c2 ? '#10b981' : '#64748b'}" stroke-width="${c2 ? '2.5' : '1.5'}" stroke-opacity="${c2 ? '1' : '0.35'}" marker-end="url(#${c2 ? 'arrow-sw-active' : 'arrow-sw-gray'})"/>
+                        <path d="M 325 172 L 325 265 L 195 265 L 195 292" fill="none" stroke="${def ? '#10b981' : '#64748b'}" stroke-width="${def ? '2.5' : '1.5'}" stroke-opacity="${def ? '1' : '0.35'}" marker-end="url(#${def ? 'arrow-sw-active' : 'arrow-sw-gray'})"/>
+
+                        <!-- Exit Switch -->
+                        <rect x="130" y="296" width="130" height="32" rx="16" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+                        <text x="195" y="316" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="10.5" font-weight="700">EXIT SWITCH</text>
+                    </svg>`;
+                }
+            },
+            {
+                id: 'ternary-op',
+                navLabel: '6. Ternary Operator (? :)',
+                badge: 'CONDITIONAL EXPRESSION',
+                title: 'The Ternary Operator (? :)',
+                description: 'C’s only ternary operator (taking three operands). Unlike if-else which is a statement, the conditional operator is an expression—meaning it evaluates to a value that can be directly assigned to a variable, returned from a function, or passed to printf().',
+                syntax: `result = (condition) ? expr_if_true : expr_if_false;`,
+                rules: [
+                    'Associates right-to-left: a ? b : c ? d : e groups as a ? b : (c ? d : e).',
+                    'Only one of expr_if_true or expr_if_false is evaluated (short-circuit behavior).',
+                    'Ideal for concise variable initialization; avoid complex nested ternaries.'
+                ],
+                branches: [
+                    { id: 'true', label: 'Condition = True (a > b)', activeLines: [3, 4, 5], output: 'Max value: 25' },
+                    { id: 'false', label: 'Condition = False (a <= b)', activeLines: [3, 4, 5], output: 'Max value: 40' }
+                ],
+                codeLines: [
+                    '#include <stdio.h>',
+                    'int main() {',
+                    '    int a = 25, b = 18;',
+                    '    int max = (a > b) ? a : b;',
+                    '    printf("Max value: %d\\n", max);',
+                    '    return 0;',
+                    '}'
+                ],
+                renderSVG: (branch) => {
+                    const isTrue = branch === 'true';
+                    return `
+                    <svg viewBox="0 0 380 310" class="w-full max-w-[380px] h-auto select-none">
+                        <defs>
+                            <marker id="arrow-ter-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                            </marker>
+                            <marker id="arrow-ter-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Condition -->
+                        <polygon points="190,18 265,62 190,106 115,62" fill="#06b6d4" fill-opacity="0.2" stroke="#06b6d4" stroke-width="2.5"/>
+                        <text x="190" y="60" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="11" font-weight="700">a &gt; b ?</text>
+                        <text x="190" y="75" text-anchor="middle" fill="#22d3ee" font-family="Inter" font-size="9.5">Operand 1</text>
+
+                        <!-- True Operand -->
+                        <path d="M 115 62 L 85 62 L 85 136" fill="none" stroke="${isTrue ? '#10b981' : '#64748b'}" stroke-width="${isTrue ? '2.5' : '1.5'}" stroke-opacity="${isTrue ? '1' : '0.4'}" marker-end="url(#${isTrue ? 'arrow-ter-active' : 'arrow-ter-gray'})"/>
+                        <text x="85" y="52" text-anchor="middle" fill="${isTrue ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-size="9" font-weight="700">TRUE (?)</text>
+                        <rect x="20" y="140" width="130" height="44" rx="10" fill="${isTrue ? '#10b981' : '#64748b'}" fill-opacity="${isTrue ? '0.2' : '0.08'}" stroke="${isTrue ? '#10b981' : '#64748b'}" stroke-width="${isTrue ? '2.5' : '1.5'}" class="${isTrue ? 'active-glow' : ''}"/>
+                        <text x="85" y="160" text-anchor="middle" fill="${isTrue ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10.5" font-weight="700">Yields: a</text>
+                        <text x="85" y="174" text-anchor="middle" fill="${isTrue ? '#34d399' : '#64748b'}" font-family="Inter" font-size="9">Operand 2</text>
+
+                        <!-- False Operand -->
+                        <path d="M 265 62 L 295 62 L 295 136" fill="none" stroke="${!isTrue ? '#10b981' : '#64748b'}" stroke-width="${!isTrue ? '2.5' : '1.5'}" stroke-opacity="${!isTrue ? '1' : '0.4'}" marker-end="url(#${!isTrue ? 'arrow-ter-active' : 'arrow-ter-gray'})"/>
+                        <text x="295" y="52" text-anchor="middle" fill="${!isTrue ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-size="9" font-weight="700">FALSE (:)</text>
+                        <rect x="230" y="140" width="130" height="44" rx="10" fill="${!isTrue ? '#10b981' : '#64748b'}" fill-opacity="${!isTrue ? '0.2' : '0.08'}" stroke="${!isTrue ? '#10b981' : '#64748b'}" stroke-width="${!isTrue ? '2.5' : '1.5'}" class="${!isTrue ? 'active-glow' : ''}"/>
+                        <text x="295" y="160" text-anchor="middle" fill="${!isTrue ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10.5" font-weight="700">Yields: b</text>
+                        <text x="295" y="174" text-anchor="middle" fill="${!isTrue ? '#34d399' : '#64748b'}" font-family="Inter" font-size="9">Operand 3</text>
+
+                        <!-- Converge to Assignment -->
+                        <path d="M 85 184 L 85 220 L 190 220 L 190 245" fill="none" stroke="${isTrue ? '#10b981' : '#64748b'}" stroke-width="${isTrue ? '2.5' : '1.5'}" stroke-opacity="${isTrue ? '1' : '0.4'}" marker-end="url(#${isTrue ? 'arrow-ter-active' : 'arrow-ter-gray'})"/>
+                        <path d="M 295 184 L 295 220 L 190 220 L 190 245" fill="none" stroke="${!isTrue ? '#10b981' : '#64748b'}" stroke-width="${!isTrue ? '2.5' : '1.5'}" stroke-opacity="${!isTrue ? '1' : '0.4'}" marker-end="url(#${!isTrue ? 'arrow-ter-active' : 'arrow-ter-gray'})"/>
+
+                        <!-- Assignment Target -->
+                        <rect x="105" y="250" width="170" height="40" rx="10" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="2.5"/>
+                        <text x="190" y="274" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="11" font-weight="700">max = selected_value</text>
+                    </svg>`;
+                }
+            }
+        ];
+
+        // Track active branch state for each construct card
+        const constructStates = {};
+        constructsData.forEach(c => constructStates[c.id] = c.branches[0].id);
+
+        // =========================================================================
+        // 2. RENDER SIDEBAR NAVIGATION & CONSTRUCT SECTIONS
+        // =========================================================================
+        function initNavigation() {
+            const navItems = [
+                { href: '#overview', label: 'Overview & Truthiness' },
+                ...constructsData.map(c => ({ href: `#${c.id}`, label: c.navLabel })),
+                { href: '#simulator', label: '7. Live C Simulator' },
+                { href: '#comparison', label: '8. Comparison Table' },
+                { href: '#pitfalls', label: '9. Common Pitfalls' },
+                { href: '#quiz', label: '10. Mastery Quiz' }
+            ];
+
+            const renderLinks = (containerId, isMobile = false) => {
+                const container = document.getElementById(containerId);
+                container.innerHTML = navItems.map(item => `
+                    <a href="${item.href}" class="${isMobile ? 'mobile-nav-link' : ''} block px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors">
+                        ${item.label}
+                    </a>
+                `).join('');
+            };
+
+            renderLinks('desktopNavLinks', false);
+            renderLinks('mobileNavLinks', true);
+
+            // Mobile Drawer handlers
+            const drawer = document.getElementById('mobileDrawer');
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => drawer.classList.remove('hidden'));
+            document.getElementById('closeMobileBtn').addEventListener('click', () => drawer.classList.add('hidden'));
+            document.getElementById('mobileBackdrop').addEventListener('click', () => drawer.classList.add('hidden'));
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => drawer.classList.add('hidden'));
+            });
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function highlightCSyntax(line) {
+            let escaped = escapeHTML(line);
+            // Comments
+            if (escaped.includes('//')) {
+                const parts = escaped.split('//');
+                parts[1] = `<span class="text-slate-500 italic">//${parts[1]}</span>`;
+                escaped = parts[0] + parts[1];
+            }
+            // Keywords
+            escaped = escaped.replace(/\b(int|char|float|double|void|if|else|switch|case|default|break|return)\b/g, '<span class="text-indigo-400 font-semibold">$1</span>');
+            // Preprocessor
+            escaped = escaped.replace(/(#include\s+&lt;[^&]+&gt;)/g, '<span class="text-emerald-400">$1</span>');
+            // Strings
+            escaped = escaped.replace(/("[^"]*")/g, '<span class="text-amber-300">$1</span>');
+            return escaped;
+        }
+
+        function renderConstructs() {
+            const container = document.getElementById('constructsContainer');
+            container.innerHTML = constructsData.map(item => {
+                const activeBranchId = constructStates[item.id];
+                const activeBranchObj = item.branches.find(b => b.id === activeBranchId);
+
+                return `
+                <section id="${item.id}" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <!-- Section Header -->
+                    <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800">
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-semibold mb-2">
+                            ${item.badge}
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">${item.title}</h2>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                            ${item.description}
+                        </p>
+                    </div>
+
+                    <!-- Interactive Split Panel -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <!-- Left: Interactive SVG Flowchart (5 cols) -->
+                        <div class="lg:col-span-5 p-6 sm:p-8 bg-slate-50/70 dark:bg-slate-950/70 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Visual Workflow Diagram</span>
+                                    <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">Interactive Path</span>
+                                </div>
+
+                                <!-- Branch Toggle Buttons -->
+                                <div class="flex flex-wrap gap-1.5 mb-5">
+                                    ${item.branches.map(b => `
+                                        <button onclick="selectConstructBranch('${item.id}', '${b.id}')"
+                                            class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all ${b.id === activeBranchId
+                                                ? 'bg-emerald-500 text-slate-950 font-bold shadow-md shadow-emerald-500/20'
+                                                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50'}">
+                                            ${b.label}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- SVG Canvas -->
+                            <div class="flex items-center justify-center py-2">
+                                ${item.renderSVG(activeBranchId)}
+                            </div>
+                        </div>
+
+                        <!-- Right: Syntax, Code Example & Key Rules (7 cols) -->
+                        <div class="lg:col-span-7 p-6 sm:p-8 space-y-6">
+                            <!-- General Syntax -->
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">General Syntax</div>
+                                <pre class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-800 dark:text-slate-200 overflow-x-auto">${escapeHTML(item.syntax)}</pre>
+                            </div>
+
+                            <!-- Live Synchronized C Code -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">C Example (Synced with Flowchart)</span>
+                                    <button onclick="copyCodeSnippet('${item.id}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium transition-colors">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                        Copy C Code
+                                    </button>
+                                </div>
+                                <div class="rounded-2xl bg-slate-950 text-slate-200 p-4 font-mono text-xs sm:text-sm overflow-x-auto border border-slate-800">
+                                    ${item.codeLines.map((line, idx) => {
+                                        const lineNum = idx + 1;
+                                        const isActive = activeBranchObj.activeLines.includes(lineNum);
+                                        return `
+                                        <div class="code-line flex items-center px-2 py-0.5 rounded ${isActive ? 'bg-emerald-500/15 border-l-2 border-emerald-400' : 'opacity-65 border-l-2 border-transparent'}">
+                                            <span class="w-6 text-slate-600 select-none text-right pr-3 text-xs">${lineNum}</span>
+                                            <span class="whitespace-pre">${highlightCSyntax(line)}</span>
+                                        </div>`;
+                                    }).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Simulated Output for Active Branch -->
+                            <div class="p-3.5 rounded-xl bg-black text-emerald-400 font-mono text-xs border border-slate-800">
+                                <div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Console Output for Selected Path:</div>
+                                <pre class="whitespace-pre-wrap">${escapeHTML(activeBranchObj.output)}</pre>
+                            </div>
+
+                            <!-- Key Rules -->
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Key Rules & Semantics</div>
+                                <ul class="space-y-1.5">
+                                    ${item.rules.map(r => `
+                                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                            <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                                            <span>${r}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>`;
+            }).join('');
+        }
+
+        window.selectConstructBranch = function(constructId, branchId) {
+            constructStates[constructId] = branchId;
+            renderConstructs();
+        };
+
+        window.copyCodeSnippet = function(constructId) {
+            const item = constructsData.find(c => c.id === constructId);
+            if (!item) return;
+            const rawCode = item.codeLines.join('\n');
+            copyTextToClipboard(rawCode);
+        };
+
+        function copyTextToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('C code copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy code.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2200);
+        }
+
+        // =========================================================================
+        // 3. INTERACTIVE C CONDITIONAL SIMULATOR
+        // =========================================================================
+        const simulatorScenarios = {
+            grading: {
+                name: 'Grading Ladder (else-if)',
+                state: { score: 84 },
+                renderControls: (state) => `
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label class="font-mono text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400">int score = ${state.score};</label>
+                            <span class="text-xs text-slate-500">Range: 0 – 100</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="${state.score}"
+                            oninput="updateSimState('score', parseInt(this.value))"
+                            class="w-full accent-emerald-500 cursor-pointer"/>
+                    </div>
+                `,
+                evaluate: (state) => {
+                    const s = state.score;
+                    const c1 = s >= 90;
+                    const c2 = !c1 && s >= 75;
+                    const c3 = !c1 && !c2 && s >= 50;
+                    const c4 = !c1 && !c2 && !c3;
+
+                    const steps = [
+                        { expr: `score >= 90 (${s} >= 90)`, val: c1 ? 1 : 0, skipped: false },
+                        { expr: `score >= 75 (${s} >= 75)`, val: s >= 75 ? 1 : 0, skipped: c1 },
+                        { expr: `score >= 50 (${s} >= 50)`, val: s >= 50 ? 1 : 0, skipped: c1 || c2 }
+                    ];
+
+                    let activeLines = [3];
+                    let output = '';
+                    let badge = '';
+                    if (c1) { activeLines.push(4); output = 'Grade: A (Distinction)'; badge = 'Branch 1 Taken'; }
+                    else if (c2) { activeLines.push(5, 6); output = 'Grade: B (First Class)'; badge = 'Branch 2 Taken'; }
+                    else if (c3) { activeLines.push(5, 7, 8); output = 'Grade: C (Pass)'; badge = 'Branch 3 Taken'; }
+                    else { activeLines.push(5, 7, 9, 10); output = 'Grade: F (Retake Required)'; badge = 'Else Fallback'; }
+
+                    const code = [
+                        '#include <stdio.h>',
+                        'int main() {',
+                        `    int score = ${s};`,
+                        '    if (score >= 90) printf("Grade: A (Distinction)\\n");',
+                        '    else if (score >= 75) printf("Grade: B (First Class)\\n");',
+                        '    else if (score >= 50) printf("Grade: C (Pass)\\n");',
+                        '    else printf("Grade: F (Retake Required)\\n");',
+                        '    return 0;',
+                        '}'
+                    ];
+                    // Adjust line mapping to match code array
+                    const mappedLines = c1 ? [3, 4] : c2 ? [3, 4, 5] : c3 ? [3, 4, 5, 6] : [3, 4, 5, 6, 7];
+
+                    const svg = `
+                    <svg viewBox="0 0 340 370" class="w-full max-w-[340px] h-auto">
+                        <polygon points="100,20 175,55 100,90 25,55" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-width="2"/>
+                        <text x="100" y="58" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="10.5" font-weight="700">score &gt;= 90</text>
+                        <line x1="175" y1="55" x2="215" y2="55" stroke="${c1 ? '#10b981' : '#64748b'}" stroke-width="${c1 ? '3' : '1.5'}"/>
+                        <rect x="218" y="37" width="105" height="36" rx="8" fill="${c1 ? '#10b981' : '#64748b'}" fill-opacity="${c1 ? '0.25' : '0.08'}" stroke="${c1 ? '#10b981' : '#64748b'}" stroke-width="2"/>
+                        <text x="270" y="59" text-anchor="middle" fill="${c1 ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10" font-weight="700">Grade: A</text>
+
+                        <line x1="100" y1="90" x2="100" y2="118" stroke="${!c1 ? '#10b981' : '#64748b'}" stroke-width="${!c1 ? '2.5' : '1.5'}"/>
+                        <polygon points="100,120 175,155 100,190 25,155" fill="#6366f1" fill-opacity="${!c1 ? '0.2' : '0.06'}" stroke="#6366f1" stroke-width="2" stroke-opacity="${!c1 ? '1' : '0.4'}"/>
+                        <text x="100" y="158" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="10.5" font-weight="700">score &gt;= 75</text>
+                        <line x1="175" y1="155" x2="215" y2="155" stroke="${c2 ? '#10b981' : '#64748b'}" stroke-width="${c2 ? '3' : '1.5'}"/>
+                        <rect x="218" y="137" width="105" height="36" rx="8" fill="${c2 ? '#10b981' : '#64748b'}" fill-opacity="${c2 ? '0.25' : '0.08'}" stroke="${c2 ? '#10b981' : '#64748b'}" stroke-width="2"/>
+                        <text x="270" y="159" text-anchor="middle" fill="${c2 ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10" font-weight="700">Grade: B</text>
+
+                        <line x1="100" y1="190" x2="100" y2="218" stroke="${(c3 || c4) ? '#10b981' : '#64748b'}" stroke-width="${(c3 || c4) ? '2.5' : '1.5'}"/>
+                        <polygon points="100,220 175,255 100,290 25,255" fill="#6366f1" fill-opacity="${(c3 || c4) ? '0.2' : '0.06'}" stroke="#6366f1" stroke-width="2" stroke-opacity="${(c3 || c4) ? '1' : '0.4'}"/>
+                        <text x="100" y="258" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="10.5" font-weight="700">score &gt;= 50</text>
+                        <line x1="175" y1="255" x2="215" y2="255" stroke="${c3 ? '#10b981' : '#64748b'}" stroke-width="${c3 ? '3' : '1.5'}"/>
+                        <rect x="218" y="237" width="105" height="36" rx="8" fill="${c3 ? '#10b981' : '#64748b'}" fill-opacity="${c3 ? '0.25' : '0.08'}" stroke="${c3 ? '#10b981' : '#64748b'}" stroke-width="2"/>
+                        <text x="270" y="259" text-anchor="middle" fill="${c3 ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10" font-weight="700">Grade: C</text>
+
+                        <line x1="100" y1="290" x2="100" y2="316" stroke="${c4 ? '#10b981' : '#64748b'}" stroke-width="${c4 ? '2.5' : '1.5'}"/>
+                        <rect x="42" y="318" width="116" height="36" rx="8" fill="${c4 ? '#10b981' : '#64748b'}" fill-opacity="${c4 ? '0.25' : '0.08'}" stroke="${c4 ? '#10b981' : '#64748b'}" stroke-width="2"/>
+                        <text x="100" y="340" text-anchor="middle" fill="${c4 ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10" font-weight="700">else: Grade F</text>
+                    </svg>`;
+
+                    return { code, mappedLines, steps, output, badge, svg };
+                }
+            },
+            leapYear: {
+                name: 'Compound Logic (&& / ||)',
+                state: { year: 2024 },
+                renderControls: (state) => `
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="font-mono text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400">int year = ${state.year};</label>
+                            <div class="flex gap-1.5">
+                                ${[1900, 2000, 2024, 2025].map(y => `
+                                    <button onclick="updateSimState('year', ${y})" class="px-2.5 py-1 rounded-md font-mono text-xs ${state.year === y ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700'}">${y}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <input type="range" min="1900" max="2030" value="${state.year}"
+                            oninput="updateSimState('year', parseInt(this.value))"
+                            class="w-full accent-emerald-500 cursor-pointer"/>
+                    </div>
+                `,
+                evaluate: (state) => {
+                    const y = state.year;
+                    const div4 = y % 4 === 0;
+                    const notDiv100 = y % 100 !== 0;
+                    const div400 = y % 400 === 0;
+                    const isLeap = (div4 && notDiv100) || div400;
+
+                    const steps = [
+                        { expr: `year % 4 == 0 (${y} % 4 == 0)`, val: div4 ? 1 : 0, skipped: false },
+                        { expr: `year % 100 != 0 (${y} % 100 != 0)`, val: notDiv100 ? 1 : 0, skipped: !div4 },
+                        { expr: `year % 400 == 0 (${y} % 400 == 0)`, val: div400 ? 1 : 0, skipped: (div4 && notDiv100) }
+                    ];
+
+                    const code = [
+                        '#include <stdio.h>',
+                        'int main() {',
+                        `    int year = ${y};`,
+                        '    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {',
+                        '        printf("%d is a LEAP year.\\n", year);',
+                        '    } else {',
+                        '        printf("%d is NOT a leap year.\\n", year);',
+                        '    }',
+                        '    return 0;',
+                        '}'
+                    ];
+                    const mappedLines = isLeap ? [3, 4, 5] : [3, 4, 6, 7];
+                    const output = isLeap ? `${y} is a LEAP year.` : `${y} is NOT a leap year.`;
+                    const badge = isLeap ? 'Evaluated to 1 (True)' : 'Evaluated to 0 (False)';
+
+                    const svg = `
+                    <svg viewBox="0 0 340 310" class="w-full max-w-[340px] h-auto">
+                        <polygon points="170,25 280,80 170,135 60,80" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-width="2.5"/>
+                        <text x="170" y="75" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="10.5" font-weight="700">Leap Condition</text>
+                        <text x="170" y="92" text-anchor="middle" fill="#818cf8" font-family="JetBrains Mono" font-size="9.5">Result = ${isLeap ? '1 (TRUE)' : '0 (FALSE)'}</text>
+
+                        <path d="M 60 80 L 75 180" fill="none" stroke="${isLeap ? '#10b981' : '#64748b'}" stroke-width="${isLeap ? '3' : '1.5'}"/>
+                        <rect x="15" y="185" width="125" height="48" rx="10" fill="${isLeap ? '#10b981' : '#64748b'}" fill-opacity="${isLeap ? '0.25' : '0.08'}" stroke="${isLeap ? '#10b981' : '#64748b'}" stroke-width="2"/>
+                        <text x="77" y="213" text-anchor="middle" fill="${isLeap ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10.5" font-weight="700">LEAP YEAR</text>
+
+                        <path d="M 280 80 L 265 180" fill="none" stroke="${!isLeap ? '#10b981' : '#64748b'}" stroke-width="${!isLeap ? '3' : '1.5'}"/>
+                        <rect x="200" y="185" width="125" height="48" rx="10" fill="${!isLeap ? '#10b981' : '#64748b'}" fill-opacity="${!isLeap ? '0.25' : '0.08'}" stroke="${!isLeap ? '#10b981' : '#64748b'}" stroke-width="2"/>
+                        <text x="262" y="213" text-anchor="middle" fill="${!isLeap ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="10.5" font-weight="700">NOT LEAP</text>
+                    </svg>`;
+
+                    return { code, mappedLines, steps, output, badge, svg };
+                }
+            },
+            switchCalc: {
+                name: 'Switch Operator Dispatch',
+                state: { op: '+' },
+                renderControls: (state) => `
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="font-mono text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400">int a = 12, b = 4; char op = '${state.op}';</span>
+                        <div class="flex gap-2">
+                            ${['+', '-', '*', '/'].map(operator => `
+                                <button onclick="updateSimState('op', '${operator}')"
+                                    class="w-9 h-9 rounded-xl font-mono font-bold text-sm transition-all ${state.op === operator
+                                        ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                                        : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-emerald-500'}">
+                                    ${operator}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `,
+                evaluate: (state) => {
+                    const op = state.op;
+                    const res = op === '+' ? 16 : op === '-' ? 8 : op === '*' ? 48 : 3;
+                    const steps = [
+                        { expr: `switch (op) where op == '${op}'`, val: 1, skipped: false },
+                        { expr: `Jump directly to case '${op}':`, val: 1, skipped: false }
+                    ];
+                    const code = [
+                        '#include <stdio.h>',
+                        'int main() {',
+                        `    int a = 12, b = 4; char op = '${op}';`,
+                        '    switch (op) {',
+                        "        case '+': printf(\"12 + 4 = %d\\n\", a + b); break;",
+                        "        case '-': printf(\"12 - 4 = %d\\n\", a - b); break;",
+                        "        case '*': printf(\"12 * 4 = %d\\n\", a * b); break;",
+                        "        default:  printf(\"12 / 4 = %d\\n\", a / b);",
+                        '    }',
+                        '    return 0;',
+                        '}'
+                    ];
+                    const lineMap = { '+': 5, '-': 6, '*': 7, '/': 8 };
+                    const mappedLines = [3, 4, lineMap[op]];
+                    const output = `12 ${op} 4 = ${res}`;
+                    const badge = `Matched case '${op}'`;
+
+                    const svg = `
+                    <svg viewBox="0 0 340 310" class="w-full max-w-[340px] h-auto">
+                        <rect x="95" y="15" width="150" height="36" rx="10" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-width="2"/>
+                        <text x="170" y="37" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="11" font-weight="700">switch ('${op}')</text>
+                        <line x1="170" y1="51" x2="170" y2="75" stroke="#10b981" stroke-width="2.5"/>
+                        <line x1="45" y1="75" x2="295" y2="75" stroke="#6366f1" stroke-width="2"/>
+
+                        ${['+', '-', '*', '/'].map((item, idx) => {
+                            const x = 45 + idx * 83;
+                            const active = op === item;
+                            return `
+                            <line x1="${x}" y1="75" x2="${x}" y2="108" stroke="${active ? '#10b981' : '#64748b'}" stroke-width="${active ? '3' : '1.5'}"/>
+                            <rect x="${x - 34}" y="112" width="68" height="62" rx="10" fill="${active ? '#10b981' : '#64748b'}" fill-opacity="${active ? '0.25' : '0.08'}" stroke="${active ? '#10b981' : '#64748b'}" stroke-width="2"/>
+                            <text x="${x}" y="138" text-anchor="middle" fill="${active ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-size="11" font-weight="700">'${item}'</text>
+                            <text x="${x}" y="158" text-anchor="middle" fill="${active ? '#34d399' : '#64748b'}" font-family="JetBrains Mono" font-size="9">${item === '/' ? 'default' : 'break;'}</text>
+                            `;
+                        }).join('')}
+                    </svg>`;
+
+                    return { code, mappedLines, steps, output, badge, svg };
+                }
+            }
+        };
+
+        let activeSimScenario = 'grading';
+
+        function renderSimulator() {
+            const tabsContainer = document.getElementById('simScenarioTabs');
+            tabsContainer.innerHTML = Object.entries(simulatorScenarios).map(([key, sc]) => `
+                <button onclick="selectSimScenario('${key}')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${key === activeSimScenario
+                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                    ${sc.name}
+                </button>
+            `).join('');
+
+            const scenario = simulatorScenarios[activeSimScenario];
+            document.getElementById('simControls').innerHTML = scenario.renderControls(scenario.state);
+
+            const result = scenario.evaluate(scenario.state);
+            document.getElementById('simEvalBadge').textContent = result.badge;
+            document.getElementById('simConsoleOutput').textContent = result.output;
+            document.getElementById('simFlowchartContainer').innerHTML = result.svg;
+
+            document.getElementById('simCodeBox').innerHTML = result.code.map((line, i) => {
+                const ln = i + 1;
+                const active = result.mappedLines.includes(ln);
+                return `
+                <div class="flex items-center px-2 py-0.5 rounded ${active ? 'bg-emerald-500/15 border-l-2 border-emerald-400' : 'opacity-60 border-l-2 border-transparent'}">
+                    <span class="w-6 text-slate-600 select-none text-right pr-3 text-xs">${ln}</span>
+                    <span class="whitespace-pre">${highlightCSyntax(line)}</span>
+                </div>`;
+            }).join('');
+
+            document.getElementById('simStepsList').innerHTML = result.steps.map(st => {
+                if (st.skipped) {
+                    return `<div class="text-slate-400 line-through">• ${escapeHTML(st.expr)} → Short-circuited / Skipped</div>`;
+                }
+                return `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-700 dark:text-slate-200">• ${escapeHTML(st.expr)}</span>
+                    <span class="px-2 py-0.5 rounded text-xs font-bold ${st.val === 1 ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/20 text-rose-600 dark:text-rose-400'}">
+                        ${st.val} (${st.val === 1 ? 'TRUE' : 'FALSE'})
+                    </span>
+                </div>`;
+            }).join('');
+        }
+
+        window.selectSimScenario = function(key) {
+            activeSimScenario = key;
+            renderSimulator();
+        };
+
+        window.updateSimState = function(prop, val) {
+            simulatorScenarios[activeSimScenario].state[prop] = val;
+            renderSimulator();
+        };
+
+        // =========================================================================
+        // 4. INTERACTIVE 5-QUESTION QUIZ
+        // =========================================================================
+        const quizQuestions = [
+            {
+                q: 'What does the following C code print?\nint x = -5;\nif (x) printf("True"); else printf("False");',
+                options: ['True', 'False', 'Compilation Error', 'Nothing'],
+                answer: 0,
+                explanation: 'In C, ANY non-zero value—including negative numbers like -5—evaluates to True (non-zero).'
+            },
+            {
+                q: 'What happens in a switch statement if you omit the break; statement at the end of a matching case?',
+                options: [
+                    'The compiler throws a syntax error.',
+                    'Execution immediately exits the switch block.',
+                    'Execution "falls through" and runs the statements in subsequent cases until a break or the end of switch.',
+                    'The default case is automatically skipped.'
+                ],
+                answer: 2,
+                explanation: 'C switch labels are jump targets, not isolated scopes. Without break;, control flows straight into the next case.'
+            },
+            {
+                q: 'Which of the following data types is NOT allowed as the controlling expression of a C switch statement?',
+                options: ['int', 'char', 'float', 'enum'],
+                answer: 2,
+                explanation: 'C requires the switch expression and case labels to be integral constant expressions (int, char, enum). Floating-point types are illegal.'
+            },
+            {
+                q: 'In C, what is the output of:\nint a = 0;\nif (a = 1) printf("One"); else printf("Zero");',
+                options: ['Zero', 'One', 'Undefined behavior', '0'],
+                answer: 1,
+                explanation: 'a = 1 is an assignment expression, not an equality comparison (==). It assigns 1 to a and evaluates to 1 (True), printing "One".'
+            },
+            {
+                q: 'How does the C ternary operator (? :) associate when chained like: a ? b : c ? d : e ?',
+                options: [
+                    'Left-to-right: (a ? b : c) ? d : e',
+                    'Right-to-left: a ? b : (c ? d : e)',
+                    'Chaining ternary operators is illegal in C',
+                    'Evaluates all operands simultaneously'
+                ],
+                answer: 1,
+                explanation: 'The conditional operator (? :) in C has right-to-left associativity, allowing clean multi-way expression chaining.'
+            }
+        ];
+
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            let score = 0;
+            Object.entries(userAnswers).forEach(([qIdx, optIdx]) => {
+                if (quizQuestions[qIdx].answer === optIdx) score++;
+            });
+            document.getElementById('quizScoreBadge').textContent = `Score: ${score} / ${quizQuestions.length}`;
+
+            container.innerHTML = quizQuestions.map((item, qIdx) => {
+                const chosen = userAnswers[qIdx];
+                const isAnswered = chosen !== undefined;
+
+                return `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">Q${qIdx + 1}</span>
+                        <pre class="font-sans text-sm sm:text-base font-semibold whitespace-pre-wrap text-slate-800 dark:text-slate-100">${escapeHTML(item.q)}</pre>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-10">
+                        ${item.options.map((opt, optIdx) => {
+                            let btnClass = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-500';
+                            if (isAnswered) {
+                                if (optIdx === item.answer) {
+                                    btnClass = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-semibold';
+                                } else if (optIdx === chosen) {
+                                    btnClass = 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300';
+                                } else {
+                                    btnClass = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 opacity-50';
+                                }
+                            }
+                            return `
+                            <button onclick="answerQuiz(${qIdx}, ${optIdx})"
+                                class="text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-all ${btnClass}">
+                                <span class="font-mono font-bold mr-2">${String.fromCharCode(65 + optIdx)}.</span>${escapeHTML(opt)}
+                            </button>`;
+                        }).join('')}
+                    </div>
+
+                    ${isAnswered ? `
+                        <div class="ml-0 sm:ml-10 p-3.5 rounded-xl text-xs sm:text-sm ${chosen === item.answer ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20'}">
+                            <span class="font-bold">${chosen === item.answer ? 'Correct!' : 'Explanation:'}</span> ${escapeHTML(item.explanation)}
+                        </div>
+                    ` : ''}
+                </div>`;
+            }).join('');
+        }
+
+        window.answerQuiz = function(qIdx, optIdx) {
+            userAnswers[qIdx] = optIdx;
+            renderQuiz();
+        };
+
+        document.getElementById('resetQuizBtn').addEventListener('click', () => {
+            userAnswers = {};
+            renderQuiz();
+        });
+
+        // =========================================================================
+        // 5. THEME TOGGLE & INITIALIZATION
+        // =========================================================================
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Boot up UI
+        initNavigation();
+        renderConstructs();
+        renderSimulator();
+        renderQuiz();
+    </script>
+</body>
+</html>
